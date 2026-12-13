@@ -1,101 +1,30 @@
----
-import NetworkBackground from './NetworkBackground.astro';
----
+<section id="top" class="relative flex min-h-[100svh] items-center overflow-hidden px-5 pb-24 pt-36 sm:px-8 md:pt-32">
+  <div class="relative z-10 mx-auto w-full max-w-7xl">
+    <div class="max-w-3xl" data-reveal>
+      <span class="eyebrow mb-7">Product & AI Engineering Studio</span>
+      <h1 class="max-w-4xl text-[clamp(3.8rem,10.4vw,8.8rem)] font-light leading-[0.88] tracking-[-0.075em] text-white">
+        We build<br />
+        what's <span class="text-gradient">next.</span>
+      </h1>
+      <p class="mt-8 max-w-xl text-base leading-8 text-white/65 sm:text-lg sm:leading-9">
+        We design, build, and evolve digital products and intelligent systems — from the first idea to production.
+      </p>
 
-<section id="hero" class="relative min-h-screen min-h-[100svh] flex items-center justify-center px-4 sm:px-6 pt-28 sm:pt-24 md:pt-20 overflow-hidden bg-[#0a0a0a]">
-    <!-- Jigsaw Style Background -->
-    <NetworkBackground />
-    
-    <div class="max-w-6xl w-full relative z-10 parallax-content">
-        <div class="flex flex-col items-center text-center">
-            <span
-                class="max-w-full text-[#3341FF] font-bold tracking-[0.16em] sm:tracking-[0.22em] text-xs sm:text-sm md:text-base leading-relaxed mb-3 sm:mb-4 uppercase"
-                data-aos="fade-down"
-            >
-                PRODUCT ENGINEERING STUDIO
-            </span>
-            <h1
-                id="scramble-text"
-                class="max-w-full font-heading text-[clamp(3.25rem,16vw,4.5rem)] md:text-[clamp(6rem,12.5vw,8rem)] leading-[0.88] md:leading-[0.85] text-white mb-5 sm:mb-6 select-none uppercase tracking-tighter"
-            >
-                WE BUILD<br/>SOFTWARE<br/>PRODUCTS<span class="text-[#3341FF]">.</span>
-            </h1>
-            <p
-                class="max-w-xl text-gray-400 text-base sm:text-lg font-paragraph leading-relaxed mb-8 sm:mb-10"
-                data-aos="fade-up"
-                data-aos-delay="200"
-            >
-                Custom applications, commerce systems, and applied AI — from idea to production.
-            </p>
+      <div class="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+        <a href="#contact" class="button-primary">Work with us <span aria-hidden="true">↗</span></a>
+        <a href="#services" class="button-text">Explore what we do <span aria-hidden="true">↓</span></a>
+      </div>
 
-            <div class="flex w-full max-w-xs flex-col md:max-w-none md:w-auto md:flex-row gap-4 sm:gap-6" data-aos="fade-up" data-aos-delay="400">
-                <a
-                    href="#contact"
-                    class="magnetic-btn w-full md:w-auto px-8 sm:px-10 py-4 bg-[#3341FF] text-white font-bold rounded-full hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(51,65,255,0.4)]"
-                >
-                    <span class="btn-text">START A PROJECT</span>
-                </a>
-                <a
-                    href="#services"
-                    class="magnetic-btn w-full md:w-auto px-8 sm:px-10 py-4 bg-transparent text-white/70 font-bold rounded-full border border-white/20 hover:text-white hover:border-white/40 transition-all duration-300"
-                >
-                    <span class="btn-text">EXPLORE SERVICES</span>
-                </a>
-            </div>
-        </div>
+      <div class="mt-16 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/35">
+        <span class="h-8 w-px bg-gradient-to-b from-[#b69aff] to-transparent"></span>
+        <span>Scroll to explore</span>
+        <span aria-hidden="true" class="text-[#b69aff]">↓</span>
+      </div>
     </div>
+
+    <div class="pointer-events-none absolute bottom-8 right-0 hidden text-right text-[10px] font-bold uppercase tracking-[0.2em] text-white/35 lg:block">
+      <p>Based in Yogyakarta</p>
+      <p class="mt-2">Working globally</p>
+    </div>
+  </div>
 </section>
-
-<script>
-
-    // --- MAGNETIC BUTTONS ---
-    const magneticBtns = document.querySelectorAll('.magnetic-btn');
-    magneticBtns.forEach(btn => {
-        btn.addEventListener('mousemove', (e: any) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            
-            const btnEl = btn as HTMLElement;
-            btnEl.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
-            
-            const text = btn.querySelector('.btn-text') as HTMLElement;
-            if (text) text.style.transform = `translate(${x * 0.1}px, ${y * 0.2}px)`;
-        });
-
-        btn.addEventListener('mouseleave', () => {
-            const btnEl = btn as HTMLElement;
-            btnEl.style.transform = `translate(0px, 0px)`;
-            const text = btn.querySelector('.btn-text') as HTMLElement;
-            if (text) text.style.transform = `translate(0px, 0px)`;
-        });
-    });
-
-    // --- HERO PARALLAX ---
-    const hero = document.getElementById('hero');
-    const content = document.querySelector('.parallax-content') as HTMLElement;
-    
-    if (hero && content) {
-        hero.addEventListener('mousemove', (e) => {
-            const x = (window.innerWidth / 2 - e.clientX) / 50;
-            const y = (window.innerHeight / 2 - e.clientY) / 50;
-            content.style.transform = `translate(${x}px, ${y}px)`;
-        });
-    }
-</script>
-
-<style>
-    .magnetic-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .btn-text {
-        display: block;
-        transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    #scramble-text {
-        white-space: pre-wrap;
-    }
-</style>

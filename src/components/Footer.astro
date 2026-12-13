@@ -2,39 +2,33 @@
 const year = new Date().getFullYear();
 ---
 
-<footer id="contact" class="scroll-mt-24 sm:scroll-mt-32 py-16 sm:py-20 px-4 sm:px-6 border-t border-white/5 bg-[#0a0a0a]">
-    <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 sm:gap-16 mb-16 sm:mb-20">
-            <div>
-                <h2 class="font-heading text-4xl sm:text-5xl md:text-7xl text-white mb-6 leading-none">LET'S BUILD<br/>YOUR PRODUCT.</h2>
-                <p class="text-gray-400 font-paragraph mb-8 max-w-sm">
-                    Have a software product, commerce system, or AI and automation project to build? Let's talk.
-                </p>
-                <div class="flex flex-col gap-4">
-                    <a href="mailto:mail@hakooi.com" class="max-w-full break-words text-lg sm:text-xl md:text-2xl text-[#3341FF] font-bold hover:opacity-80 transition-all">
-                        mail@hakooi.com
-                    </a>
-                    <a href="https://calendly.com/hakooi" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-white transition-colors text-sm font-bold tracking-widest uppercase flex items-center gap-2">
-                        <span>Book a Discovery Call →</span>
-                    </a>
-                </div>
-            </div>
-            
-            <div class="flex flex-col justify-end md:items-end">
-                <div class="flex flex-wrap justify-start md:justify-end gap-x-6 gap-y-4 mb-8 text-sm font-bold tracking-wider sm:tracking-widest uppercase">
-                    <a href="https://instagram.com/hakooistudio" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#3341FF] transition-colors">Instagram</a>
-                    <a href="https://www.linkedin.com/company/hakooi" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#3341FF] transition-colors">LinkedIn</a>
-                    <a href="https://github.com/hakooi" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#3341FF] transition-colors">GitHub</a>
-                </div>
-                <p class="max-w-full text-left md:text-right text-gray-400 text-sm font-paragraph">
-                    Based in Yogyakarta, Indonesia. Serving globally.
-                </p>
-            </div>
-        </div>
-        
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-10 sm:pt-12 border-t border-white/5 text-center md:text-left text-gray-400 text-[11px] sm:text-xs leading-relaxed tracking-wide sm:tracking-widest uppercase font-bold">
-            <p class="max-w-full">&copy; {year} HAKOOI STUDIO. ALL RIGHTS RESERVED.</p>
-            <p>MADE WITH PASSION BY HAKOOI.</p>
-        </div>
+<footer id="contact" class="relative z-10 scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#090d1d] px-5 pb-8 pt-24 sm:px-8 sm:pt-32">
+  <div class="pointer-events-none absolute -bottom-56 right-[-10%] h-[520px] w-[720px] rounded-full bg-[radial-gradient(ellipse,rgba(109,62,174,0.32),rgba(28,70,145,0.14)_42%,transparent_72%)] blur-3xl"></div>
+  <div class="relative mx-auto max-w-7xl">
+    <div class="max-w-4xl" data-reveal>
+      <span class="eyebrow mb-6">Have something in mind?</span>
+      <h2 class="text-[clamp(3.2rem,8vw,7rem)] font-light leading-[0.9] tracking-[-0.07em] text-white">Let's build<br /><span class="text-gradient">something meaningful.</span></h2>
+      <p class="mt-7 max-w-xl text-sm leading-8 text-white/55 sm:text-base">Have a product idea, a complex problem, or a workflow that could be smarter? We'd love to hear what you're working on.</p>
+      <div class="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+        <a href="mailto:mail@hakooi.com" class="button-primary">Start a conversation <span aria-hidden="true">↗</span></a>
+        <a href="https://calendly.com/hakooi" target="_blank" rel="noopener noreferrer" class="button-text">Book a discovery call <span aria-hidden="true">↗</span></a>
+      </div>
+      <a href="mailto:mail@hakooi.com" class="mt-10 inline-block break-words text-lg font-medium tracking-tight text-white/65 transition-colors hover:text-white sm:text-xl">mail@hakooi.com</a>
     </div>
+
+    <div class="mt-24 flex flex-col justify-between gap-8 border-t border-white/10 pt-8 md:flex-row md:items-center">
+      <a href="/" class="font-heading text-3xl tracking-tight text-white">HAKOOI<span class="text-[#b69aff]">.</span></a>
+      <nav class="flex flex-wrap gap-x-6 gap-y-3 text-[9px] font-bold uppercase tracking-[0.18em] text-white/45" aria-label="Footer navigation">
+        <a class="transition-colors hover:text-white" href="/#work">Work</a>
+        <a class="transition-colors hover:text-white" href="/#services">Services</a>
+        <a class="transition-colors hover:text-white" href="/articles">Articles</a>
+        <a class="transition-colors hover:text-white" href="/#about">About</a>
+        <a class="transition-colors hover:text-white" href="/#contact">Contact</a>
+      </nav>
+      <div class="text-[9px] font-bold uppercase tracking-[0.16em] text-white/30 md:text-right">
+        <p>Yogyakarta, Indonesia · Working globally</p>
+        <p class="mt-2">© {year} Hakooi Studio</p>
+      </div>
+    </div>
+  </div>
 </footer>
