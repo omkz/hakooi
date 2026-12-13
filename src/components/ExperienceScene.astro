@@ -13,7 +13,7 @@
       try {
         const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
         const mobile = window.matchMedia('(max-width: 767px)').matches;
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !mobile, powerPreference: 'high-performance' });
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !mobile, powerPreference: mobile ? 'low-power' : 'high-performance' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.35));
         renderer.setSize(innerWidth, innerHeight, false);
         renderer.setClearColor(0x050711, 0);
@@ -136,9 +136,10 @@
           const rand = () => { seed = seed * 48271 % 2147483647; return (seed - 1) / 2147483646; };
           for (let i = 0; i < 150; i++) {
             const y = rand() * c.height, amp = 2 + rand() * 12;
+            const frequency = 1 + Math.floor(rand() * 3), phase = rand() * Math.PI * 2;
             ctx.beginPath();
             for (let x = 0; x <= c.width; x += 24) {
-              const wave = Math.sin(x / c.width * Math.PI * 2 * (1 + Math.floor(rand() * 3)) + i) * amp;
+              const wave = Math.sin(x / c.width * Math.PI * 2 * frequency + phase) * amp;
               if (x === 0) ctx.moveTo(x, y + wave); else ctx.lineTo(x, y + wave);
             }
             ctx.strokeStyle = 'rgba(235,224,220,' + (0.025 + rand() * 0.075) + ')';
@@ -262,6 +263,7 @@
           clouds.rotation.y = planet.rotation.y * 1.08; clouds.rotation.x = planet.rotation.x * 0.9;
           rings.rotation.z = -0.2 + scroll * 0.12;
           moon.position.x = 5.45 + Math.sin(time * 0.16) * 0.16; moon.position.y = 1.25 + Math.cos(time * 0.16) * 0.2;
+          moon.scale.setScalar(planetFade);
 
           layers.forEach((layer, i) => {
             layer.material.uniforms.uTime.value = time;
