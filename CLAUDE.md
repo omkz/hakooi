@@ -25,7 +25,7 @@ Astro is the site framework and Vite is its build tool. Do not add React or a Re
 
 ## Routes and page composition
 
-- `src/pages/index.astro`: homepage, composed from `ExperienceScene → Navbar → Hero → Services → Work → Process → Team → ArticlesPreview → Footer`.
+- `src/pages/index.astro`: homepage, composed from `ExperienceScene → Navbar → Hero → Services → Work → Process → Team → Footer`.
 - `src/pages/articles/index.astro`: separate articles archive landing page.
 - `src/pages/services/product-engineering.astro`: Product Engineering service page.
 - `src/pages/services/ai-engineering.astro`: AI Engineering service page.
@@ -36,7 +36,7 @@ The homepage navigation links to sections using hash URLs. Articles live on thei
 ## Visual and interaction architecture
 
 - `src/layouts/Layout.astro` owns document metadata, canonical and social tags, Organization JSON-LD, local font preloads, global typography, and the lightweight `IntersectionObserver` reveal behavior.
-- `src/components/ExperienceScene.astro` owns one fixed, shared WebGL canvas behind the homepage content. It lazy-loads a pinned Three.js ESM build, draws the procedural nebula and planet with GLSL shaders, and links camera/planet movement to page scroll.
+- `src/components/ExperienceScene.astro` owns one fixed, shared WebGL canvas behind the homepage content. It lazy-loads a pinned Three.js ESM build, draws a layered procedural nebula and a ringed gas giant with GLSL shaders, and links camera/planet movement to page scroll.
 - The scene has a CSS atmospheric fallback, reduced-motion handling, a capped device pixel ratio, and pauses rendering when the document is hidden.
 - Keep page copy, navigation, cards, and other content in semantic HTML/Astro components. The canvas is decorative and must not contain essential information.
 - Respect `prefers-reduced-motion`, keep mobile GPU cost low, and avoid adding additional WebGL renderers for individual sections.
