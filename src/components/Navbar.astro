@@ -1,89 +1,113 @@
----
----
-<nav class="fixed top-0 left-0 w-full z-50 px-3 sm:px-6 py-3 sm:py-6 transition-all duration-300" id="navbar">
-    <div class="relative z-50 max-w-7xl mx-auto flex justify-between items-center bg-white/[0.03] backdrop-blur-xl border border-white/10 px-4 sm:px-8 py-3 sm:py-4 rounded-full">
-        <div class="flex items-center gap-2">
-            <a href="/" class="font-heading text-2xl tracking-tighter text-white">HAKOOI<span class="text-[#3341FF]">.</span></a>
-        </div>
-        
-        <div class="hidden md:flex items-center gap-10 text-xs font-bold tracking-[0.2em] uppercase">
-            <a href="/#services" class="text-white/60 hover:text-white transition-colors">Services</a>
-            <a href="/#team" class="text-white/60 hover:text-white transition-colors">People</a>
-            <a href="/#contact" class="px-6 py-2 bg-[#3341FF] text-white rounded-full hover:scale-105 transition-transform duration-300">Contact</a>
-        </div>
+<nav class="fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-7 sm:pt-6" id="navbar">
+  <div class="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-[#0b1024]/70 px-5 py-3 shadow-[0_12px_50px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-7">
+    <a href="/" class="font-heading text-3xl tracking-tight text-white" aria-label="Hakooi home">
+      HAKOOI<span class="text-[#b69aff]">.</span>
+    </a>
 
-        <!-- Mobile Menu Toggle -->
-        <button class="md:hidden text-white p-2" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
-        </button>
+    <div class="hidden items-center gap-8 md:flex">
+      <a href="/#work" class="nav-link">Work</a>
+      <a href="/#services" class="nav-link">Services</a>
+      <a href="/articles" class="nav-link">Articles</a>
+      <a href="/#about" class="nav-link">About</a>
+      <a href="/#contact" class="nav-contact">Let's talk <span aria-hidden="true">↗</span></a>
     </div>
 
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 max-w-full overflow-x-clip bg-[#0a0a0a] z-40 translate-x-full transition-transform duration-500 md:hidden flex flex-col items-center justify-center gap-8 px-4 sm:px-6 text-center" aria-hidden="true" inert>
-        <a href="/#services" class="mobile-link text-4xl font-heading text-white">SERVICES</a>
-        <a href="/#team" class="mobile-link text-4xl font-heading text-white">PEOPLE</a>
-        <a href="/#contact" class="mobile-link px-10 py-4 bg-[#3341FF] text-white font-bold rounded-full text-xl mt-4">CONTACT</a>
-    </div>
+    <button
+      class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white md:hidden"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg id="menu-icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="pointer-events-none fixed inset-0 -z-10 flex translate-y-[-8px] flex-col items-center justify-center gap-8 bg-[#070914]/95 px-6 opacity-0 backdrop-blur-2xl transition-all duration-300 md:hidden" aria-hidden="true" inert>
+    <a href="/#work" class="mobile-link font-heading text-5xl text-white">WORK</a>
+    <a href="/#services" class="mobile-link font-heading text-5xl text-white">SERVICES</a>
+    <a href="/articles" class="mobile-link font-heading text-5xl text-white">ARTICLES</a>
+    <a href="/#about" class="mobile-link font-heading text-5xl text-white">ABOUT</a>
+    <a href="/#contact" class="mobile-link rounded-full bg-[#f1efff] px-8 py-4 text-sm font-bold text-[#111329]">LET'S TALK ↗</a>
+  </div>
 </nav>
 
 <script>
-    const navbar = document.getElementById('navbar');
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-    const menuIcon = document.getElementById('menu-icon');
-    const desktopMediaQuery = window.matchMedia('(min-width: 768px)');
+  const navbar = document.getElementById('navbar');
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+  const menuIcon = document.getElementById('menu-icon');
 
-    const setMenuOpen = (open: boolean) => {
-        mobileMenu?.classList.toggle('translate-x-0', open);
-        mobileMenu?.classList.toggle('translate-x-full', !open);
-        mobileMenu?.setAttribute('aria-hidden', String(!open));
-        mobileMenu?.toggleAttribute('inert', !open);
-        menuToggle?.setAttribute('aria-expanded', String(open));
-        menuIcon?.setAttribute('d', open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16m-7 6h7');
-        document.body.classList.toggle('mobile-menu-open', open);
-    };
+  const setMenuOpen = (open) => {
+    mobileMenu?.classList.toggle('pointer-events-none', !open);
+    mobileMenu?.classList.toggle('opacity-0', !open);
+    mobileMenu?.classList.toggle('translate-y-[-8px]', !open);
+    mobileMenu?.classList.toggle('opacity-100', open);
+    mobileMenu?.classList.toggle('translate-y-0', open);
+    mobileMenu?.setAttribute('aria-hidden', String(!open));
+    mobileMenu?.toggleAttribute('inert', !open);
+    menuToggle?.setAttribute('aria-expanded', String(open));
+    menuToggle?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    menuIcon?.querySelector('path')?.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+    document.body.classList.toggle('mobile-menu-open', open);
+  };
 
-    // Scroll effect
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar?.classList.add('sm:py-4');
-            navbar?.classList.remove('sm:py-6');
-        } else {
-            navbar?.classList.add('sm:py-6');
-            navbar?.classList.remove('sm:py-4');
-        }
-    });
+  menuToggle?.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
 
-    // Toggle Mobile Menu
-    menuToggle?.addEventListener('click', () => {
-        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-        setMenuOpen(!isOpen);
-    });
+  mobileLinks.forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
 
-    // Close menu on link click
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            setMenuOpen(false);
-        });
-    });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
-            setMenuOpen(false);
-            menuToggle.focus();
-        }
-    });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) setMenuOpen(false);
+  });
 
-    desktopMediaQuery.addEventListener('change', (event) => {
-        if (event.matches) setMenuOpen(false);
-    });
+  window.addEventListener('scroll', () => {
+    navbar?.classList.toggle('navbar-scrolled', window.scrollY > 24);
+  }, { passive: true });
 </script>
 
-<style is:global>
-    body.mobile-menu-open {
-        overflow: hidden;
-    }
+<style>
+  .nav-link {
+    color: rgba(232, 235, 255, 0.68);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: color 180ms ease;
+  }
+  .nav-link:hover { color: #fff; }
+  .nav-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(220, 222, 255, 0.36);
+    border-radius: 999px;
+    padding: 11px 17px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 180ms ease, border-color 180ms ease;
+  }
+  .nav-contact:hover {
+    border-color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.08);
+  }
+  .navbar-scrolled > div {
+    background: rgba(7, 9, 20, 0.9);
+  }
+  body.mobile-menu-open { overflow: hidden; }
 </style>

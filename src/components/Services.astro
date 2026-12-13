@@ -1,65 +1,77 @@
 ---
 const services = [
-    {
-        title: "PRODUCT DEVELOPMENT",
-        slug: "custom-applications",
-        desc: "SaaS products, business applications, internal tools, customer portals, and APIs built around real workflows.",
-        icon: "M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-    },
-    {
-        title: "COMMERCE ENGINEERING",
-        slug: "commerce-engineering",
-        desc: "Shopify engineering and custom commerce systems, including apps, integrations, storefronts, orders, inventory, and backend operations.",
-        icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-    },
-    {
-        title: "AI & AUTOMATION",
-        slug: "ai-automation",
-        desc: "AI agents, knowledge systems, document processing, and automated workflows connected to real software, data, and business processes.",
-        icon: "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-    }
+  {
+    number: '01',
+    title: 'Product Engineering',
+    description: 'From early product thinking to dependable software in production. We build the applications, platforms, and technical foundations that move businesses forward.',
+    capabilities: ['SaaS & web applications', 'APIs & integrations', 'Internal tools', 'Product modernization'],
+    href: '/services/product-engineering',
+    icon: 'layers'
+  },
+  {
+    number: '02',
+    title: 'AI Engineering',
+    description: 'Practical AI connected to real workflows. We turn models and emerging capabilities into useful systems that people can trust, operate, and improve.',
+    capabilities: ['AI agents & workflows', 'Knowledge systems', 'RAG & retrieval', 'Evaluation & integration'],
+    href: '/services/ai-engineering',
+    icon: 'spark'
+  }
 ];
 ---
 
-<section id="services" class="scroll-mt-24 sm:scroll-mt-32 py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden bg-[#0c0c0e]/40">
-    <!-- Radial Glow Background -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#3341FF]/5 rounded-full blur-[150px] pointer-events-none"></div>
-
-    <div class="max-w-6xl mx-auto relative z-10">
-        <div class="mb-12 sm:mb-16">
-            <h2 class="font-heading text-4xl sm:text-5xl md:text-6xl text-white mb-4 tracking-wide sm:tracking-wider">OUR SERVICES.</h2>
-            <div class="h-[3px] w-20 bg-gradient-to-r from-[#3341FF] to-[#00D2FF]"></div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {services.map(service => (
-                <a href={service.slug ? `/services/${service.slug}` : "#"} class="group relative rounded-2xl transition-all duration-500 hover:-translate-y-2 flex flex-col h-full block">
-                    <!-- Glow Border Effect (High fidelity 1px border) -->
-                    <div class="absolute -inset-[1px] bg-gradient-to-b from-white/10 to-white/5 rounded-2xl group-hover:from-[#3341FF]/60 group-hover:to-[#00D2FF]/40 transition-all duration-500 z-0"></div>
-                    
-                    <!-- Inner Card Content (Glassmorphism bg) -->
-                    <div class="relative z-10 min-w-0 p-5 sm:p-8 rounded-2xl bg-[#111115]/90 backdrop-blur-md flex flex-col h-full flex-grow transition-colors duration-500 group-hover:bg-[#0c0c0f]/95">
-                        
-                        <!-- Hover radial spotlight -->
-                        <div class="absolute inset-0 bg-[radial-gradient(350px_circle_at_50%_0%,rgba(51,65,255,0.08),transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-2xl pointer-events-none"></div>
-
-                        <!-- Service Icon with Neon glow and dynamic rotation -->
-                        <div class="relative w-12 h-12 rounded-lg bg-[#3341FF]/10 flex items-center justify-center mb-6 group-hover:bg-gradient-to-br group-hover:from-[#3341FF] group-hover:to-[#00D2FF] transition-all duration-500 shadow-[0_0_15px_rgba(51,65,255,0)] group-hover:shadow-[0_0_20px_rgba(51,65,255,0.4)] group-hover:scale-110 group-hover:rotate-3">
-                            <svg class="w-6 h-6 text-[#3341FF] group-hover:text-white transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={service.icon}></path>
-                            </svg>
-                        </div>
-
-                        <!-- Title -->
-                        <h3 class="font-heading text-2xl text-white mb-4 tracking-wide sm:tracking-wider leading-tight break-words group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-white/80 transition-all duration-500">{service.title}</h3>
-                        
-                        <!-- Description -->
-                        <p class="text-gray-400 font-paragraph leading-relaxed text-sm flex-grow group-hover:text-gray-300 transition-colors duration-500">
-                            {service.desc}
-                        </p>
-                    </div>
-                </a>
-            ))}
-        </div>
+<section id="services" class="relative z-10 scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-14 flex flex-col justify-between gap-7 md:mb-16 md:flex-row md:items-end">
+      <div data-reveal>
+        <span class="eyebrow mb-5">What we do</span>
+        <h2 class="section-heading">Ideas deserve<br /><span class="text-gradient">great engineering.</span></h2>
+      </div>
+      <p class="section-copy md:mb-2" data-reveal>
+        One focused studio for product thinking, engineering depth, and applied intelligence. We stay close to the problem and take responsibility for the details.
+      </p>
     </div>
+
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      {services.map((service) => (
+        <a href={service.href} class="service-card glass-panel group relative flex min-h-[390px] flex-col overflow-hidden rounded-[28px] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#a78bfa]/40 sm:p-10" data-reveal>
+          <div class="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-[#7563e8]/10 blur-[90px] transition-all duration-700 group-hover:bg-[#7563e8]/20"></div>
+          <div class="relative flex items-center justify-between">
+            <span class="text-[10px] font-bold tracking-[0.22em] text-white/35">{service.number} / SERVICE</span>
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-[#c6b3ff] transition-all duration-500 group-hover:rotate-6 group-hover:border-[#b69aff]/40 group-hover:bg-[#8d72d8]/15">
+              {service.icon === 'layers' ? (
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="m12 3 9 5-9 5-9-5 9-5Z" stroke-linejoin="round" />
+                  <path d="m3 12 9 5 9-5M3 16l9 5 9-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="m12 2 1.5 6.5L20 10l-6.5 1.5L12 18l-1.5-6.5L4 10l6.5-1.5L12 2Z" stroke-linejoin="round" />
+                  <path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z" stroke-linejoin="round" />
+                </svg>
+              )}
+            </span>
+          </div>
+
+          <div class="relative mt-12">
+            <h3 class="text-3xl font-medium tracking-[-0.045em] text-white sm:text-4xl">{service.title}</h3>
+            <p class="mt-5 max-w-xl text-sm leading-7 text-white/55">{service.description}</p>
+          </div>
+
+          <ul class="relative mt-8 grid grid-cols-1 gap-x-5 gap-y-3 border-t border-white/10 pt-6 sm:grid-cols-2">
+            {service.capabilities.map((capability) => (
+              <li class="flex items-center gap-3 text-xs text-white/65">
+                <span class="h-1 w-1 rounded-full bg-[#a78bfa]"></span>
+                {capability}
+              </li>
+            ))}
+          </ul>
+
+          <div class="relative mt-auto flex items-center justify-between pt-9 text-xs font-bold text-white/80">
+            <span class="tracking-[0.12em] uppercase">Explore service</span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition-all duration-300 group-hover:border-white/50 group-hover:bg-white group-hover:text-[#111329]" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
 </section>
