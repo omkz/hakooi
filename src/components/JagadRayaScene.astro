@@ -75,6 +75,9 @@
         const trunkMaterial = new THREE.MeshStandardMaterial({ color: 0x21170f, roughness: 1 });
         const figureMaterial = new THREE.MeshStandardMaterial({ color: 0x090908, roughness: 1 });
         const figureEdge = new THREE.MeshStandardMaterial({ color: 0x1a1510, roughness: 1 });
+        const carvedWood = new THREE.MeshStandardMaterial({ color: 0x51331f, roughness: 0.82 });
+        const fernMaterial = new THREE.MeshStandardMaterial({ color: 0x202b1b, roughness: 1, flatShading: true });
+        const mossMaterial = new THREE.MeshStandardMaterial({ color: 0x1c2418, roughness: 1 });
 
         const box = (parent: import('three').Object3D, w: number, h: number, d: number, material: import('three').Material, x: number, y: number, z: number) => {
           const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
@@ -187,6 +190,12 @@
           const capital = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.65, radius * 1.4, 0.28, 10), bronze);
           capital.position.set(x, 0.78 + height + 0.13, z);
           pavilion.add(capital);
+          [1.12, 0.78 + height - 0.32].forEach((ringY) => {
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.08, 0.035, 6, 16), bronze);
+            ring.rotation.x = Math.PI / 2;
+            ring.position.set(x, ringY, z);
+            pavilion.add(ring);
+          });
         };
 
         [
@@ -202,6 +211,31 @@
         box(pavilion, 12.4, 0.42, 0.4, darkWood, 0, 5.8, 3.8);
         box(pavilion, 0.4, 0.42, 7.6, darkWood, -6.1, 5.8, 0);
         box(pavilion, 0.4, 0.42, 7.6, darkWood, 6.1, 5.8, 0);
+
+        // Repeating carved diamond details make the open pendopo feel crafted rather than block-built.
+        [-4.04, 4.04].forEach((z) => {
+          for (let i = 0; i < 17; i++) {
+            const x = -5.35 + i * 0.67;
+            const motif = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), carvedWood);
+            motif.position.set(x, 5.8, z);
+            motif.scale.set(0.72, 1.12, 0.34);
+            motif.rotation.z = Math.PI / 4;
+            pavilion.add(motif);
+            const pin = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), bronze);
+            pin.position.set(x, 5.8, z + Math.sign(z) * 0.1);
+            pavilion.add(pin);
+          }
+        });
+
+        // Carved knee braces give the roof frame a more traditional timber rhythm.
+        [-1, 1].forEach((side) => {
+          [-1, 1].forEach((front) => {
+            const x = side * 6.1;
+            const z = front * 3.8;
+            beam(pavilion, new THREE.Vector3(x, 4.85, z), new THREE.Vector3(x - side * 0.78, 5.68, z), 0.105, carvedWood);
+            beam(pavilion, new THREE.Vector3(x, 4.85, z), new THREE.Vector3(x, 5.68, z - front * 0.78), 0.105, carvedWood);
+          });
+        });
 
         const roofTier = (width: number, depth: number, apexY: number, eaveY: number) => {
           for (let side = 0; side < 4; side++) {
@@ -253,40 +287,72 @@
         const roofFinial = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.15, 1.2, 8), bronze);
         roofFinial.position.set(0, 13.1, 0);
         pavilion.add(roofFinial);
+        const finialCrown = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), bronze);
+        finialCrown.position.set(0, 13.78, 0);
+        pavilion.add(finialCrown);
+        const finialTip = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.5, 8), carvedWood);
+        finialTip.position.set(0, 14.08, 0);
+        pavilion.add(finialTip);
+        const finialRing = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 6, 18), bronze);
+        finialRing.rotation.x = Math.PI / 2;
+        finialRing.position.set(0, 13.55, 0);
+        pavilion.add(finialRing);
 
+        // A more legible seated human silhouette: upright torso, bent arms, crossed legs and feet.
         const figure = new THREE.Group();
         figure.position.set(0, 0.08, 9.5);
         world.add(figure);
-        const robeProfile = [
-          new THREE.Vector2(0.04, 0), new THREE.Vector2(0.46, 0.08),
-          new THREE.Vector2(0.82, 0.28), new THREE.Vector2(0.7, 0.48),
-          new THREE.Vector2(0.48, 0.82), new THREE.Vector2(0.42, 1.2),
-          new THREE.Vector2(0.38, 1.55), new THREE.Vector2(0.12, 1.62),
-          new THREE.Vector2(0, 1.62)
-        ];
-        const robe = new THREE.Mesh(new THREE.LatheGeometry(robeProfile, 16), figureMaterial);
-        robe.position.y = 0.3;
-        figure.add(robe);
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 14), figureMaterial);
-        head.position.set(0, 2.2, 0);
-        figure.add(head);
-        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 10), figureMaterial);
-        hair.scale.set(1.02, 0.62, 1.03);
-        hair.position.set(0, 2.34, 0.045);
-        figure.add(hair);
-        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.25, 10), figureMaterial);
-        neck.position.y = 1.86;
-        figure.add(neck);
-        const tube = (points: [number, number, number][], radius: number, material: import('three').Material) => {
+        const figureTube = (points: [number, number, number][], radius: number, material: import('three').Material) => {
           const curve = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
-          const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, radius, 8, false), material);
+          const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, radius, 10, false), material);
           figure.add(mesh);
           return mesh;
         };
-        tube([[-0.28, 0.75, 0.02], [-0.68, 0.56, 0.3], [-0.96, 0.28, 0.58], [-0.72, 0.18, 0.86]], 0.2, figureMaterial);
-        tube([[0.28, 0.75, 0.02], [0.68, 0.56, 0.3], [0.96, 0.28, 0.58], [0.72, 0.18, 0.86]], 0.2, figureMaterial);
-        tube([[-0.16, 1.55, 0.02], [-0.48, 1.25, 0.18], [-0.72, 0.9, 0.45], [-0.82, 0.48, 0.62]], 0.15, figureEdge);
-        tube([[0.16, 1.55, 0.02], [0.48, 1.25, 0.18], [0.72, 0.9, 0.45], [0.82, 0.48, 0.62]], 0.15, figureEdge);
+        const ellipsoid = (x: number, y: number, z: number, sx: number, sy: number, sz: number, material: import('three').Material) => {
+          const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), material);
+          mesh.position.set(x, y, z);
+          mesh.scale.set(sx, sy, sz);
+          figure.add(mesh);
+          return mesh;
+        };
+
+        // Robe and pelvis form a grounded cross-legged seated posture.
+        ellipsoid(0, 0.72, 0.08, 0.62, 0.38, 0.55, figureMaterial);
+        ellipsoid(0, 1.42, -0.05, 0.48, 0.72, 0.39, figureMaterial);
+        ellipsoid(0, 1.86, -0.04, 0.54, 0.28, 0.38, figureMaterial);
+
+        figureTube([[-0.2, 0.82, 0.05], [-0.58, 0.58, 0.38], [-0.82, 0.34, 0.72], [-0.38, 0.27, 0.91], [0.38, 0.28, 0.82]], 0.235, figureMaterial);
+        figureTube([[0.2, 0.82, 0.05], [0.58, 0.58, 0.38], [0.82, 0.34, 0.72], [0.38, 0.27, 0.91], [-0.38, 0.28, 0.82]], 0.235, figureMaterial);
+        const leftFoot = ellipsoid(-0.38, 0.25, 0.92, 0.36, 0.13, 0.17, figureEdge);
+        leftFoot.rotation.y = -0.28;
+        const rightFoot = ellipsoid(0.38, 0.25, 0.92, 0.36, 0.13, 0.17, figureEdge);
+        rightFoot.rotation.y = 0.28;
+
+        // Neck, head and a simple hair cap, seen from behind.
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.25, 12), figureMaterial);
+        neck.position.y = 2.05;
+        figure.add(neck);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 16), figureMaterial);
+        head.scale.set(0.9, 1.12, 0.96);
+        head.position.set(0, 2.42, -0.02);
+        figure.add(head);
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.35, 18, 12), figureMaterial);
+        hair.scale.set(1.02, 0.62, 1.03);
+        hair.position.set(0, 2.62, 0.035);
+        figure.add(hair);
+        ellipsoid(-0.31, 2.4, 0, 0.075, 0.12, 0.08, figureMaterial);
+        ellipsoid(0.31, 2.4, 0, 0.075, 0.12, 0.08, figureMaterial);
+
+        // Arms rest naturally on the knees, with hands visible at the front.
+        figureTube([[-0.42, 1.86, 0.02], [-0.58, 1.52, 0.22], [-0.68, 1.08, 0.52], [-0.68, 0.72, 0.78]], 0.125, figureMaterial);
+        figureTube([[0.42, 1.86, 0.02], [0.58, 1.52, 0.22], [0.68, 1.08, 0.52], [0.68, 0.72, 0.78]], 0.125, figureMaterial);
+        ellipsoid(-0.68, 0.68, 0.8, 0.13, 0.1, 0.15, figureEdge);
+        ellipsoid(0.68, 0.68, 0.8, 0.13, 0.1, 0.15, figureEdge);
+        figureTube([[-0.1, 1.82, 0.34], [0, 1.28, 0.39], [0.1, 0.9, 0.45]], 0.018, figureEdge);
+
+        // Fine robe folds catch a little of the lantern rim light.
+        figureTube([[-0.24, 1.55, 0.34], [-0.34, 1.16, 0.42], [-0.42, 0.83, 0.56]], 0.018, figureEdge);
+        figureTube([[0.24, 1.55, 0.34], [0.34, 1.16, 0.42], [0.42, 0.83, 0.56]], 0.018, figureEdge);
         const figureRim = new THREE.PointLight(0xb37b4b, 1.6, 7, 2);
         figureRim.position.set(0, 2.5, -1.1);
         world.add(figureRim);
@@ -351,6 +417,50 @@
         makeTree(15.5, -19, 1.12);
         makeTree(-9.5, -29, 0.86);
         makeTree(9.5, -30, 0.9);
+
+        // Foreground rocks and fern clusters create a stronger sense of scale and depth.
+        const foreground = new THREE.Group();
+        world.add(foreground);
+        const rockGeometry = new THREE.IcosahedronGeometry(0.72, 1);
+        const fernLeafGeometry = new THREE.SphereGeometry(1, 10, 7);
+        for (let i = 0; i < 18; i++) {
+          const side = i % 2 === 0 ? -1 : 1;
+          const row = Math.floor(i / 2);
+          const rock = new THREE.Mesh(rockGeometry, stone);
+          rock.position.set(side * (8.1 + (row % 3) * 0.62), -0.26, 1.5 + row * 2.65);
+          rock.scale.set(0.9 + (row % 3) * 0.18, 0.48 + (row % 2) * 0.14, 0.72 + (row % 4) * 0.12);
+          rock.rotation.set(row * 0.18, row * 0.7, side * 0.12);
+          foreground.add(rock);
+          const moss = new THREE.Mesh(new THREE.SphereGeometry(0.48, 10, 7), mossMaterial);
+          moss.position.set(rock.position.x - side * 0.12, -0.02, rock.position.z - 0.08);
+          moss.scale.set(1.1, 0.18, 0.82);
+          foreground.add(moss);
+        }
+
+        const makeFern = (x: number, z: number, scale: number, phase: number) => {
+          const fern = new THREE.Group();
+          fern.position.set(x, -0.38, z);
+          fern.scale.setScalar(scale);
+          foreground.add(fern);
+          for (let i = 0; i < 7; i++) {
+            const angle = (i / 7) * Math.PI * 2 + phase;
+            const reach = 0.55 + (i % 3) * 0.08;
+            const tip = new THREE.Vector3(Math.cos(angle) * reach, 0.62 + (i % 2) * 0.12, Math.sin(angle) * reach);
+            beam(fern, new THREE.Vector3(0, 0.08, 0), tip, 0.018, trunkMaterial);
+            const leaf = new THREE.Mesh(fernLeafGeometry, fernMaterial);
+            leaf.position.copy(tip).multiplyScalar(0.76);
+            leaf.scale.set(0.095, 0.38 + (i % 2) * 0.06, 0.055);
+            leaf.rotation.z = -Math.cos(angle) * 0.72;
+            leaf.rotation.x = Math.sin(angle) * 0.72;
+            fern.add(leaf);
+          }
+        };
+        makeFern(-7.7, 4.5, 1.15, 0.2);
+        makeFern(7.8, 5.8, 1.2, 1.1);
+        makeFern(-9.1, 11.2, 0.95, 0.7);
+        makeFern(9.3, 12.5, 1.0, 1.8);
+        makeFern(-6.9, 17.8, 0.8, 2.2);
+        makeFern(7.1, 18.4, 0.82, 0.9);
 
         const birds: { group: import('three').Group; left: import('three').Mesh; right: import('three').Mesh; speed: number; offset: number; baseY: number }[] = [];
         const birdMaterial = new THREE.MeshBasicMaterial({ color: 0x0b0b0a });
