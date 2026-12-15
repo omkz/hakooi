@@ -1,34 +1,30 @@
 ---
 const year = new Date().getFullYear();
 ---
-
-<footer id="contact" class="relative z-10 scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#090d1d] px-5 pb-8 pt-24 sm:px-8 sm:pt-32">
-  <div class="pointer-events-none absolute -bottom-56 right-[-10%] h-[520px] w-[720px] rounded-full bg-[radial-gradient(ellipse,rgba(109,62,174,0.32),rgba(28,70,145,0.14)_42%,transparent_72%)] blur-3xl"></div>
-  <div class="relative mx-auto max-w-7xl">
-    <div class="max-w-4xl" data-reveal>
-      <span class="eyebrow mb-6">Have something in mind?</span>
-      <h2 class="text-[clamp(3.2rem,8vw,7rem)] font-light leading-[0.9] tracking-[-0.07em] text-white">Let's build<br /><span class="text-gradient">something meaningful.</span></h2>
-      <p class="mt-7 max-w-xl text-sm leading-8 text-white/55 sm:text-base">Have a product idea, a complex problem, or a workflow that could be smarter? We'd love to hear what you're working on.</p>
-      <div class="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
-        <a href="mailto:mail@hakooi.com" class="button-primary">Start a conversation <span aria-hidden="true">↗</span></a>
-        <a href="https://calendly.com/hakooi" target="_blank" rel="noopener noreferrer" class="button-text">Book a discovery call <span aria-hidden="true">↗</span></a>
-      </div>
-      <a href="mailto:mail@hakooi.com" class="mt-10 inline-block break-words text-lg font-medium tracking-tight text-white/65 transition-colors hover:text-white sm:text-xl">mail@hakooi.com</a>
-    </div>
-
-    <div class="mt-24 flex flex-col justify-between gap-8 border-t border-white/10 pt-8 md:flex-row md:items-center">
-      <a href="/" class="font-heading text-3xl tracking-tight text-white">HAKOOI<span class="text-[#b69aff]">.</span></a>
-      <nav class="flex flex-wrap gap-x-6 gap-y-3 text-[9px] font-bold uppercase tracking-[0.18em] text-white/45" aria-label="Footer navigation">
-        <a class="transition-colors hover:text-white" href="/#work">Work</a>
-        <a class="transition-colors hover:text-white" href="/#services">Services</a>
-        <a class="transition-colors hover:text-white" href="/articles">Articles</a>
-        <a class="transition-colors hover:text-white" href="/#about">About</a>
-        <a class="transition-colors hover:text-white" href="/#contact">Contact</a>
-      </nav>
-      <div class="text-[9px] font-bold uppercase tracking-[0.16em] text-white/30 md:text-right">
-        <p>Yogyakarta, Indonesia · Working globally</p>
-        <p class="mt-2">© {year} Hakooi Studio</p>
-      </div>
-    </div>
+<footer class="site-footer">
+  <div class="site-shell footer-row">
+    <a class="footer-brand" href="/" aria-label="Hakooi home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 3.5 29 16l12.5-5-5 12.5 8 8-13 1.5L24 45l-7.5-12-13-1.5 8-8-5-12.5L19 16 24 3.5Z" stroke="currentColor" stroke-width="1.15"/><path d="M24 11v26M11 24h26M15 15l18 18M33 15 15 33" stroke="currentColor" stroke-width=".75" opacity=".72"/><circle cx="24" cy="24" r="3.2" stroke="currentColor"/></svg>
+      <span>Hakooi</span>
+    </a>
+    <div class="footer-description"><span>Product &amp; AI Engineering Studio</span><span>Yogyakarta, Indonesia</span></div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/#top">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#process">Process</a><a href="/#about">About</a><a href="/articles">Articles</a><a href="/#contact">Contact</a>
+    </nav>
+    <span class="footer-copyright">© {year} Hakooi</span>
   </div>
 </footer>
+
+<style>
+  .site-footer { padding: 23px 0 25px; border-top: 1px solid rgba(190,148,99,.14); background: #0d0b09; }
+  .footer-row { display: flex; align-items: center; gap: 22px; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ivory); font-family: var(--serif); font-size: 23px; white-space: nowrap; }
+  .footer-brand svg { width: 27px; height: 27px; color: var(--bronze-light); }
+  .footer-description { display: flex; flex-direction: column; gap: 4px; padding-left: 20px; border-left: 1px solid rgba(190,148,99,.35); color: rgba(244,236,221,.54); font-size: 7px; line-height: 1.5; }
+  .footer-nav { display: flex; flex-wrap: wrap; gap: 17px; margin-left: auto; }
+  .footer-nav a, .footer-copyright { color: rgba(244,236,221,.58); font-family: var(--serif); font-size: 11px; transition: color .2s ease; }
+  .footer-nav a:hover { color: var(--bronze-light); }
+  .footer-copyright { margin-left: 10px; white-space: nowrap; }
+  @media (max-width: 900px) { .footer-row { flex-wrap: wrap; } .footer-nav { width: 100%; margin-left: 0; order: 3; } .footer-copyright { margin-left: auto; } }
+  @media (max-width: 540px) { .footer-row { gap: 13px; } .footer-description { font-size: 6px; } .footer-nav { gap: 14px; } .footer-nav a { font-size: 10px; } }
+</style>
