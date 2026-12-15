@@ -1,113 +1,74 @@
-<nav class="fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-7 sm:pt-6" id="navbar">
-  <div class="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-[#0b1024]/70 px-5 py-3 shadow-[0_12px_50px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-7">
-    <a href="/" class="font-heading text-3xl tracking-tight text-white" aria-label="Hakooi home">
-      HAKOOI<span class="text-[#b69aff]">.</span>
-    </a>
-
-    <div class="hidden items-center gap-8 md:flex">
-      <a href="/#work" class="nav-link">Work</a>
-      <a href="/#services" class="nav-link">Services</a>
-      <a href="/articles" class="nav-link">Articles</a>
-      <a href="/#about" class="nav-link">About</a>
-      <a href="/#contact" class="nav-contact">Let's talk <span aria-hidden="true">↗</span></a>
-    </div>
-
-    <button
-      class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white md:hidden"
-      id="menu-toggle"
-      type="button"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg id="menu-icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+<header class="site-header" id="site-header">
+  <div class="site-shell nav-row">
+    <a class="brand" href="/" aria-label="Hakooi home">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3.5 29 16l12.5-5-5 12.5 8 8-13 1.5L24 45l-7.5-12-13-1.5 8-8-5-12.5L19 16 24 3.5Z" stroke="currentColor" stroke-width="1.15"/>
+        <path d="M24 11v26M11 24h26M15 15l18 18M33 15 15 33" stroke="currentColor" stroke-width=".75" opacity=".72"/>
+        <circle cx="24" cy="24" r="3.2" stroke="currentColor" stroke-width="1"/>
       </svg>
+      <span>Hakooi</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="/#top">Home</a>
+      <a href="/#services">Services</a>
+      <a href="/#work">Work</a>
+      <a href="/#process">Process</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#contact">Start a Project <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
     </button>
   </div>
-
-  <div id="mobile-menu" class="pointer-events-none fixed inset-0 -z-10 flex translate-y-[-8px] flex-col items-center justify-center gap-8 bg-[#070914]/95 px-6 opacity-0 backdrop-blur-2xl transition-all duration-300 md:hidden" aria-hidden="true" inert>
-    <a href="/#work" class="mobile-link font-heading text-5xl text-white">WORK</a>
-    <a href="/#services" class="mobile-link font-heading text-5xl text-white">SERVICES</a>
-    <a href="/articles" class="mobile-link font-heading text-5xl text-white">ARTICLES</a>
-    <a href="/#about" class="mobile-link font-heading text-5xl text-white">ABOUT</a>
-    <a href="/#contact" class="mobile-link rounded-full bg-[#f1efff] px-8 py-4 text-sm font-bold text-[#111329]">LET'S TALK ↗</a>
-  </div>
-</nav>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <a href="/#top">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#process">Process</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+  </nav>
+</header>
 
 <script>
-  const navbar = document.getElementById('navbar');
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const mobileLinks = document.querySelectorAll('.mobile-link');
-  const menuIcon = document.getElementById('menu-icon');
-
-  const setMenuOpen = (open) => {
-    mobileMenu?.classList.toggle('pointer-events-none', !open);
-    mobileMenu?.classList.toggle('opacity-0', !open);
-    mobileMenu?.classList.toggle('translate-y-[-8px]', !open);
-    mobileMenu?.classList.toggle('opacity-100', open);
-    mobileMenu?.classList.toggle('translate-y-0', open);
-    mobileMenu?.setAttribute('aria-hidden', String(!open));
-    mobileMenu?.toggleAttribute('inert', !open);
-    menuToggle?.setAttribute('aria-expanded', String(open));
-    menuToggle?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    menuIcon?.querySelector('path')?.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
-    document.body.classList.toggle('mobile-menu-open', open);
+  const header = document.querySelector('#site-header');
+  const toggle = header?.querySelector('.menu-toggle');
+  const mobileNav = header?.querySelector('#mobile-nav');
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    mobileNav?.setAttribute('aria-hidden', String(!open));
+    mobileNav?.toggleAttribute('inert', !open);
+    mobileNav?.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
   };
-
-  menuToggle?.addEventListener('click', () => {
-    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
-  });
-
-  mobileLinks.forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
-
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
-      setMenuOpen(false);
-      menuToggle.focus();
-    }
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') setOpen(false);
   });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768) setMenuOpen(false);
-  });
-
-  window.addEventListener('scroll', () => {
-    navbar?.classList.toggle('navbar-scrolled', window.scrollY > 24);
-  }, { passive: true });
+  window.addEventListener('resize', () => { if (window.innerWidth > 760) setOpen(false); });
+  window.addEventListener('scroll', () => header?.classList.toggle('is-scrolled', window.scrollY > 20), { passive: true });
 </script>
 
 <style>
-  .nav-link {
-    color: rgba(232, 235, 255, 0.68);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    transition: color 180ms ease;
+  .site-header { position: absolute; z-index: 50; top: 0; left: 0; width: 100%; border-bottom: 1px solid rgba(193,151,101,.12); background: linear-gradient(180deg, rgba(13,11,9,.68), rgba(13,11,9,.08)); transition: background .25s ease, border-color .25s ease; }
+  .site-header.is-scrolled { position: fixed; border-color: rgba(193,151,101,.2); background: rgba(16,14,11,.94); backdrop-filter: blur(16px); }
+  .nav-row { display: grid; min-height: 76px; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+  .brand, .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ivory); font-family: var(--serif); font-size: 27px; letter-spacing: .08em; }
+  .brand-mark { width: 34px; height: 34px; color: var(--bronze-light); }
+  .desktop-nav { display: flex; align-items: center; gap: clamp(17px, 2.6vw, 36px); }
+  .desktop-nav a { color: rgba(244,236,221,.78); font-family: var(--serif); font-size: 16px; transition: color .2s ease; }
+  .desktop-nav a:hover { color: var(--bronze-light); }
+  .nav-cta { justify-self: end; display: inline-flex; align-items: center; gap: 13px; min-height: 40px; border: 1px solid rgba(196,153,102,.78); padding: 0 17px; color: var(--ivory); font-family: var(--serif); font-size: 15px; transition: background .2s ease, color .2s ease; }
+  .nav-cta:hover { background: var(--bronze-light); color: #18120d; }
+  .menu-toggle, .mobile-nav { display: none; }
+  @media (max-width: 900px) {
+    .nav-row { grid-template-columns: 1fr auto; min-height: 68px; }
+    .desktop-nav, .nav-cta { display: none; }
+    .menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(196,153,102,.5); background: transparent; color: var(--ivory); }
+    .menu-toggle span { width: 17px; height: 1px; background: currentColor; transition: transform .2s ease; }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+    .mobile-nav { position: absolute; top: 68px; left: 0; display: flex; width: 100%; flex-direction: column; gap: 0; padding: 12px 22px 24px; border-bottom: 1px solid var(--stone-line); background: rgba(16,14,11,.98); opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity .22s ease, transform .22s ease; }
+    .mobile-nav.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .mobile-nav a { padding: 15px 0; border-bottom: 1px solid rgba(193,151,101,.12); color: var(--ivory); font-family: var(--serif); font-size: 27px; }
+    body.menu-open { overflow: hidden; }
   }
-  .nav-link:hover { color: #fff; }
-  .nav-contact {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    border: 1px solid rgba(220, 222, 255, 0.36);
-    border-radius: 999px;
-    padding: 11px 17px;
-    color: #fff;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: background 180ms ease, border-color 180ms ease;
-  }
-  .nav-contact:hover {
-    border-color: rgba(255,255,255,0.8);
-    background: rgba(255,255,255,0.08);
-  }
-  .navbar-scrolled > div {
-    background: rgba(7, 9, 20, 0.9);
-  }
-  body.mobile-menu-open { overflow: hidden; }
 </style>
