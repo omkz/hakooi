@@ -258,10 +258,12 @@
         pendopo.add(finialTop);
 
         const lanternLights: import('three').PointLight[] = [];
+        const lanterns: { group: import('three').Group; phase: number }[] = [];
         const createLantern = (x: number, y: number, z: number) => {
           const lantern = new THREE.Group();
           lantern.position.set(x, y, z);
           pendopo.add(lantern);
+          lanterns.push({ group: lantern, phase: x * 0.37 + z * 0.21 });
           const glowMaterial = new THREE.MeshStandardMaterial({ color: 0xffb65e, emissive: 0xff8b32, emissiveIntensity: 2.2, roughness: 0.3 });
           const core = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.42, 0.28), glowMaterial);
           lantern.add(core);
@@ -284,11 +286,13 @@
         createLantern(-4.8, 5.55, -2.75);
         createLantern(4.8, 5.55, -2.75);
 
+        const windTrees: { group: import('three').Group; phase: number }[] = [];
         const createTree = (x: number, z: number, scale: number) => {
           const tree = new THREE.Group();
           tree.position.set(x, -0.2, z);
           tree.scale.setScalar(scale);
           world.add(tree);
+          windTrees.push({ group: tree, phase: x * 0.31 + z * 0.17 });
           const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.3, 4.2, 7), trunkMaterial);
           trunk.position.y = 2.0;
           tree.add(trunk);
@@ -321,6 +325,31 @@
         createTree(13.1, -15, 1.1);
         createTree(-8.6, -23, 0.85);
         createTree(8.8, -24, 0.9);
+
+        // A small flock gives the distant skyline an unmistakable sense of life.
+        const birds: { group: import('three').Group; leftWing: import('three').Mesh; rightWing: import('three').Mesh; speed: number; offset: number; baseY: number }[] = [];
+        const birdMaterial = new THREE.MeshBasicMaterial({ color: 0x100d0b });
+        for (let i = 0; i < (mobile ? 4 : 7); i++) {
+          const group = new THREE.Group();
+          const wingGeometry = new THREE.BoxGeometry(0.78, 0.035, 0.07);
+          const leftWing = new THREE.Mesh(wingGeometry, birdMaterial);
+          leftWing.position.x = -0.34;
+          leftWing.rotation.z = 0.28;
+          const rightWing = new THREE.Mesh(wingGeometry, birdMaterial);
+          rightWing.position.x = 0.34;
+          rightWing.rotation.z = -0.28;
+          group.add(leftWing, rightWing);
+          group.position.set(-30 - i * 5, 10.5 + (i % 3) * 1.15, -34 - (i % 2) * 5);
+          world.add(group);
+          birds.push({
+            group,
+            leftWing,
+            rightWing,
+            speed: 0.65 + (i % 3) * 0.16,
+            offset: i * 7.3,
+            baseY: 10.5 + (i % 3) * 1.15
+          });
+        }
 
         const hemisphere = new THREE.HemisphereLight(0xb9a18b, 0x100d0a, 1.35);
         scene.add(hemisphere);
@@ -398,13 +427,13 @@
 
         const emberPositions: number[] = [];
         const emberVelocities: number[] = [];
-        for (let i = 0; i < (mobile ? 42 : 86); i++) {
+        for (let i = 0; i < (mobile ? 58 : 118); i++) {
           emberPositions.push((Math.random() - 0.5) * 22, Math.random() * 5, 2 + (Math.random() - 0.5) * 16);
-          emberVelocities.push(0.12 + Math.random() * 0.32, 0.18 + Math.random() * 0.48, (Math.random() - 0.5) * 0.1);
+          emberVelocities.push(0.25 + Math.random() * 0.45, 0.55 + Math.random() * 0.7, (Math.random() - 0.5) * 0.1);
         }
         const emberGeometry = new THREE.BufferGeometry();
         emberGeometry.setAttribute('position', new THREE.Float32BufferAttribute(emberPositions, 3));
-        const emberMaterial = new THREE.PointsMaterial({ color: 0xffa35c, size: mobile ? 0.09 : 0.12, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false });
+        const emberMaterial = new THREE.PointsMaterial({ color: 0xffa35c, size: mobile ? 0.15 : 0.2, transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending, depthWrite: false });
         const embers = new THREE.Points(emberGeometry, emberMaterial);
         world.add(embers);
 
@@ -429,8 +458,8 @@
           '}',
           'void main() {',
           '  vec2 p = vUv * vec2(5.0, 1.6);',
-          '  float cloud = noise(p + vec2(uTime * 0.025, uTime * 0.006));',
-          '  cloud += noise(p * 2.1 - vec2(uTime * 0.014, 0.0)) * 0.35;',
+          '  float cloud = noise(p + vec2(uTime * 0.065, uTime * 0.018));',
+          '  cloud += noise(p * 2.1 - vec2(uTime * 0.038, 0.0)) * 0.35;',
           '  float edge = smoothstep(0.0, 0.18, vUv.y) * (1.0 - smoothstep(0.72, 1.0, vUv.y));',
           '  float alpha = smoothstep(0.42, 0.78, cloud) * edge * uOpacity;',
           '  gl_FragColor = vec4(uColor, alpha);',
@@ -499,19 +528,38 @@
           (scene.fog as import('three').FogExp2).color.copy(fogColor);
           (scene.fog as import('three').FogExp2).density = 0.0085 + Math.sin(elapsed * 0.12) * 0.0006;
 
-          camera.position.x = pointer.x * 0.62;
-          camera.position.y = cameraBase.y + pointer.y * -0.28 + Math.sin(elapsed * 0.14) * 0.09 - currentScroll * 0.42;
-          camera.position.z = Math.max(cameraBase.z - 2.1, cameraBase.z - elapsed * 0.018 - currentScroll * 1.8);
-          camera.lookAt(pointer.x * 0.18, 4.15 - currentScroll * 0.28, -8);
+          const introProgress = Math.min(1, elapsed / 18);
+          const introEase = 1 - Math.pow(1 - introProgress, 3);
+          camera.position.x = pointer.x * 0.62 + Math.sin(elapsed * 0.12) * 0.24;
+          camera.position.y = cameraBase.y + pointer.y * -0.28 + Math.sin(elapsed * 0.22) * 0.2 - currentScroll * 0.42;
+          camera.position.z = cameraBase.z - introEase * 3.4 - currentScroll * 1.8;
+          camera.lookAt(pointer.x * 0.18 + Math.sin(elapsed * 0.1) * 0.22, 4.15 - currentScroll * 0.28, -8);
 
-          pendopo.rotation.y = Math.sin(elapsed * 0.045) * 0.006;
+          pendopo.rotation.y = Math.sin(elapsed * 0.12) * 0.018;
+          windTrees.forEach(({ group, phase }) => {
+            group.rotation.z = Math.sin(elapsed * 0.72 + phase) * 0.035;
+            group.rotation.x = Math.sin(elapsed * 0.48 + phase * 1.3) * 0.012;
+          });
+          lanterns.forEach(({ group, phase }) => {
+            group.rotation.z = Math.sin(elapsed * 1.25 + phase) * 0.045;
+            group.rotation.x = Math.cos(elapsed * 0.9 + phase) * 0.025;
+          });
+          birds.forEach(({ group, leftWing, rightWing, speed, offset, baseY }) => {
+            const flight = (elapsed * speed + offset) % 62;
+            group.position.x = -31 + flight;
+            group.position.y = baseY + Math.sin(elapsed * 0.9 + offset) * 0.42;
+            const flap = Math.sin(elapsed * 5.2 + offset) * 0.42;
+            leftWing.rotation.z = 0.28 + flap;
+            rightWing.rotation.z = -0.28 - flap;
+          });
           stars.rotation.y = elapsed * 0.0015;
-          starsMaterial.opacity = 0.26 + Math.max(0, Math.sin((currentScroll + 0.08) * Math.PI)) * 0.5;
+          starsMaterial.opacity = 0.34 + Math.sin(elapsed * 1.15) * 0.12 + Math.max(0, Math.sin((currentScroll + 0.08) * Math.PI)) * 0.36;
           moon.visible = currentScroll > 0.16;
           moonGlow.visible = moon.visible;
           sun.visible = currentScroll < 0.43;
           sunGlow.visible = sun.visible;
-          sun.position.y = 3.5 - currentScroll * 5.2;
+          sun.position.x = -12 + (elapsed % 100) * 0.19;
+          sun.position.y = 3.5 + Math.sin(elapsed * 0.07) * 0.8 - currentScroll * 5.2;
           sunGlow.position.copy(sun.position);
 
           lanternLights.forEach((light, index) => {
@@ -520,13 +568,13 @@
 
           fogLayers.forEach(({ mesh, uniforms }, index) => {
             uniforms.uTime.value = elapsed + index * 2.4;
-            mesh.position.x = Math.sin(elapsed * (0.08 + index * 0.025) + index) * 1.7;
+            mesh.position.x = Math.sin(elapsed * (0.18 + index * 0.045) + index) * 3.2;
           });
 
           const emberAttribute = emberGeometry.getAttribute('position') as import('three').BufferAttribute;
           for (let i = 0; i < emberAttribute.count; i++) {
-            let y = emberAttribute.getY(i) + emberVelocities[i * 3 + 1] * 0.012;
-            let x = emberAttribute.getX(i) + Math.sin(elapsed * 0.7 + i) * 0.002;
+            let y = emberAttribute.getY(i) + emberVelocities[i * 3 + 1] * 0.022;
+            let x = emberAttribute.getX(i) + Math.sin(elapsed * 0.9 + i) * 0.006;
             if (y > 6.4) {
               y = -0.1;
               x = (Math.random() - 0.5) * 22;
@@ -536,7 +584,7 @@
             emberAttribute.setY(i, y);
           }
           emberAttribute.needsUpdate = true;
-          emberMaterial.opacity = 0.28 + Math.max(0, Math.sin((currentScroll - 0.34) * Math.PI)) * 0.58;
+          emberMaterial.opacity = 0.52 + Math.sin(elapsed * 1.7) * 0.16 + Math.max(0, Math.sin((currentScroll - 0.28) * Math.PI)) * 0.22;
 
           renderer.render(scene, camera);
         };
@@ -559,11 +607,17 @@
           else stop();
         };
 
-        const observer = new IntersectionObserver(([entry]) => {
-          inView = entry.isIntersecting;
+        const observer = 'IntersectionObserver' in window
+          ? new IntersectionObserver(([entry]) => {
+              inView = entry.isIntersecting;
+              sync();
+            }, { threshold: 0.01 })
+          : null;
+        if (observer) observer.observe(host);
+        else {
+          inView = true;
           sync();
-        }, { threshold: 0.01 });
-        observer.observe(host);
+        }
 
         const onVisibility = () => {
           pageVisible = !document.hidden;
@@ -572,7 +626,7 @@
         const onPageHide = () => {
           disposed = true;
           stop();
-          observer.disconnect();
+          observer?.disconnect();
           window.removeEventListener('resize', resize);
           window.removeEventListener('scroll', onScroll);
           window.removeEventListener('pointermove', onPointer);
@@ -587,7 +641,8 @@
         window.addEventListener('pagehide', onPageHide, { once: true });
         onScroll();
         canvas.classList.add('is-ready');
-      } catch {
+      } catch (error) {
+        console.error('Jagad Raya 3D scene failed to initialize:', error);
         renderer?.dispose();
         canvas.classList.remove('is-ready');
       }
