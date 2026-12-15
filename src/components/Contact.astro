@@ -1,0 +1,25 @@
+<section id="contact" class="contact-section">
+  <div class="contact-backdrop" aria-hidden="true"></div>
+  <div class="contact-content site-shell" data-reveal>
+    <span class="eyebrow">LET'S BUILD TOGETHER</span>
+    <h2>Turn Ideas into<br />Meaningful Technology</h2>
+    <p>Have a project, idea, or challenge in mind?<br />Let's discuss how we can build it together.</p>
+    <div class="contact-actions"><a href="mailto:mail@hakooi.com" class="outline-link">Get in Touch <span aria-hidden="true">→</span></a><a class="contact-secondary" href="https://calendly.com/hakooi" target="_blank" rel="noopener noreferrer">Book a discovery call ↗</a></div>
+  </div>
+</section>
+
+<style>
+  .contact-section { position: relative; display: grid; min-height: 290px; place-items: center; overflow: hidden; background: #17120d; }
+  .contact-backdrop { position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(15,12,9,.58), rgba(15,12,9,.26) 40%, rgba(15,12,9,.72)), url('https://images.unsplash.com/photo-1535707798491-2303c91896a6?auto=format&fit=crop&w=2200&q=78'); background-position: center 52%; background-size: cover; transform: scale(1.015); filter: saturate(.62) sepia(.12); }
+  .contact-backdrop::before { position: absolute; top: 26%; left: 18%; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #f2d8a5, #c49b64 65%, rgba(196,155,100,.1) 100%); box-shadow: 0 0 52px rgba(220,174,111,.22); content: ''; opacity: .7; }
+  .contact-backdrop::after { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(205,154,96,.12), transparent 60%); content: ''; }
+  .contact-content { position: relative; z-index: 1; padding: 55px 0; text-align: center; }
+  .contact-content .eyebrow { justify-content: center; }
+  .contact-content .eyebrow::before { display: none; }
+  .contact-content h2 { margin: 12px 0 8px; color: var(--ivory); font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; letter-spacing: -.035em; line-height: .95; text-shadow: 0 3px 22px rgba(0,0,0,.4); }
+  .contact-content p { margin: 0 0 19px; color: rgba(249,241,226,.78); font-size: 10px; line-height: 1.8; }
+  .contact-actions { display: flex; align-items: center; justify-content: center; gap: 22px; }
+  .contact-secondary { color: rgba(244,236,221,.76); font-size: 9px; transition: color .2s ease; }
+  .contact-secondary:hover { color: var(--bronze-light); }
+  @media (max-width: 760px) { .contact-section { min-height: 310px; } .contact-backdrop { background-position: 47% center; } .contact-backdrop::before { top: 18%; left: 12%; width: 56px; height: 56px; } .contact-actions { flex-direction: column; gap: 13px; } }
+</style>
