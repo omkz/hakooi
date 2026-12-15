@@ -1,30 +1,70 @@
-<section id="top" class="relative flex min-h-[100svh] items-center overflow-hidden px-5 pb-24 pt-36 sm:px-8 md:pt-32">
-  <div class="relative z-10 mx-auto w-full max-w-7xl">
-    <div class="max-w-3xl" data-reveal>
-      <span class="eyebrow mb-7">Product & AI Engineering Studio</span>
-      <h1 class="max-w-4xl text-[clamp(3.8rem,10.4vw,8.8rem)] font-light leading-[0.88] tracking-[-0.075em] text-white">
-        We build<br />
-        what's <span class="text-gradient">next.</span>
-      </h1>
-      <p class="mt-8 max-w-xl text-base leading-8 text-white/65 sm:text-lg sm:leading-9">
-        We design, build, and evolve digital products and intelligent systems — from the first idea to production.
-      </p>
-
-      <div class="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
-        <a href="#contact" class="button-primary">Work with us <span aria-hidden="true">↗</span></a>
-        <a href="#services" class="button-text">Explore what we do <span aria-hidden="true">↓</span></a>
-      </div>
-
-      <div class="mt-16 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/35">
-        <span class="h-8 w-px bg-gradient-to-b from-[#b69aff] to-transparent"></span>
-        <span>Scroll to explore</span>
-        <span aria-hidden="true" class="text-[#b69aff]">↓</span>
-      </div>
+---
+import JagadRayaScene from './JagadRayaScene.astro';
+---
+<section id="top" class="hero-section">
+  <JagadRayaScene />
+  <div class="hero-shade" aria-hidden="true"></div>
+  <svg class="hero-figure" viewBox="0 0 220 250" fill="none" aria-hidden="true">
+    <ellipse cx="110" cy="232" rx="76" ry="8" fill="#080706" opacity=".55"/>
+    <circle cx="110" cy="46" r="19" fill="#080706"/>
+    <path d="M89 71c7-9 15-13 21-13s14 4 21 13l13 50-10 37H86l-10-37 13-50Z" fill="#090806"/>
+    <path d="M88 82 58 125l-15 38 14 7 29-38 10-31M132 82l30 43 15 38-14 7-29-38-10-31" fill="#090806"/>
+    <path d="M92 151c-22 18-39 28-44 44-4 14 7 21 22 22l40-5 40 5c15-1 26-8 22-22-5-16-22-26-44-44H92Z" fill="#090806"/>
+    <path d="M84 78c11 8 40 8 52 0" stroke="#b68b5d" stroke-width="2" opacity=".22"/>
+    <path d="M80 108c18 12 42 12 60 0" stroke="#b68b5d" stroke-width="1" opacity=".16"/>
+  </svg>
+  <div class="hero-content site-shell">
+    <div class="moon-arc" aria-hidden="true">
+      <svg viewBox="0 0 360 74" fill="none">
+        <path d="M8 70C74 -10 286 -10 352 70" stroke="rgba(195,151,101,.55)" stroke-width="1" />
+        <path d="M70 53c-8-7-8-18 0-25-17 8-17 26 0 34" fill="#b68b5d" opacity=".9" />
+        <circle cx="180" cy="24" r="14" fill="#c8a777" opacity=".88" />
+        <path d="M180 10a14 14 0 0 0 0 28 14 14 0 0 1 0-28Z" fill="#5a4632" opacity=".55" />
+        <path d="M290 53c8-7 8-18 0-25 17 8 17 26 0 34" fill="#b68b5d" opacity=".9" />
+        <circle cx="112" cy="42" r="3" fill="#d7b889"/><circle cx="248" cy="42" r="3" fill="#d7b889"/>
+      </svg>
     </div>
-
-    <div class="pointer-events-none absolute bottom-8 right-0 hidden text-right text-[10px] font-bold uppercase tracking-[0.2em] text-white/35 lg:block">
-      <p>Based in Yogyakarta</p>
-      <p class="mt-2">Working globally</p>
+    <p class="hero-eyebrow">PRODUCT &amp; AI ENGINEERING STUDIO</p>
+    <h1>Engineering<br /><span>Beyond the Visible</span></h1>
+    <p class="hero-description">A product and AI engineering studio from Yogyakarta, shaping meaningful technology at the meeting point of Javanese wisdom and modern innovation.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="hero-primary">Build with Hakooi <span aria-hidden="true">→</span></a>
+      <a href="#services" class="hero-secondary">Explore what we do <span aria-hidden="true">↓</span></a>
     </div>
+    <div class="hero-location"><span>BASED IN YOGYAKARTA</span><span>WORKING GLOBALLY</span></div>
+    <a class="hero-scroll" href="#services"><span class="scroll-line"></span><span>SCROLL TO EXPLORE</span><span aria-hidden="true">↓</span></a>
   </div>
 </section>
+
+<style>
+  .hero-section { position: relative; display: flex; min-height: min(660px, 82svh); align-items: center; overflow: hidden; isolation: isolate; background: #100e0b; }
+  .hero-shade { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(12,10,8,.24) 0%, rgba(12,10,8,.08) 35%, rgba(12,10,8,.12) 57%, rgba(12,10,8,.72) 100%), radial-gradient(ellipse at 50% 35%, rgba(14,11,8,.2), transparent 48%); }
+  .hero-figure { position: absolute; z-index: 1; left: 50%; bottom: 15px; width: clamp(112px, 14vw, 180px); height: auto; transform: translateX(-50%); filter: drop-shadow(0 7px 18px rgba(0,0,0,.45)); opacity: .92; }
+  .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: 112px; padding-bottom: 105px; text-align: center; }
+  .moon-arc { width: min(310px, 58vw); margin-bottom: 8px; opacity: .88; }
+  .moon-arc svg { width: 100%; display: block; }
+  .hero-eyebrow { margin: 0 0 17px; color: #dfbd8d; font-size: 9px; font-weight: 600; letter-spacing: .28em; }
+  .hero-content h1 { margin: 0; color: #f5eddf; font-family: var(--serif); font-size: clamp(3.25rem, 7.5vw, 6.5rem); font-weight: 400; letter-spacing: -.045em; line-height: .83; text-shadow: 0 5px 36px rgba(0,0,0,.3); }
+  .hero-content h1 span { font-style: italic; font-weight: 400; }
+  .hero-description { max-width: 540px; margin: 25px 0 0; color: rgba(249,241,226,.82); font-size: 11px; line-height: 1.85; text-shadow: 0 2px 14px rgba(0,0,0,.65); }
+  .hero-actions { display: flex; align-items: center; gap: 29px; margin-top: 27px; }
+  .hero-primary { display: inline-flex; min-height: 42px; align-items: center; gap: 16px; border: 1px solid #c39a68; border-radius: 2px; padding: 0 20px; background: rgba(20,15,10,.35); color: #f4e8d4; font-size: 10px; font-weight: 600; transition: background .2s ease, color .2s ease; }
+  .hero-primary:hover { background: #c39a68; color: #17110b; }
+  .hero-secondary { color: rgba(244,236,221,.88); font-size: 9px; font-weight: 600; transition: color .2s ease; }
+  .hero-secondary:hover { color: #e0b77e; }
+  .hero-location { position: absolute; right: 0; bottom: 52px; display: flex; flex-direction: column; gap: 8px; color: rgba(244,236,221,.58); font-size: 8px; font-weight: 600; letter-spacing: .2em; text-align: right; }
+  .hero-scroll { position: absolute; left: 0; bottom: 46px; display: inline-flex; align-items: center; gap: 11px; color: rgba(244,236,221,.65); font-size: 8px; font-weight: 600; letter-spacing: .2em; }
+  .scroll-line { width: 1px; height: 28px; background: linear-gradient(var(--bronze-light), transparent); }
+  @media (max-width: 760px) {
+    .hero-section { min-height: 760px; min-height: 92svh; }
+    .hero-content { padding-top: 112px; padding-bottom: 100px; }
+    .hero-figure { bottom: 20px; width: 126px; }
+    .moon-arc { width: 210px; margin-bottom: 5px; }
+    .hero-eyebrow { font-size: 8px; letter-spacing: .2em; }
+    .hero-content h1 { font-size: clamp(3rem, 13vw, 4.7rem); line-height: .9; }
+    .hero-description { max-width: 350px; font-size: 10px; }
+    .hero-actions { flex-direction: column; gap: 17px; margin-top: 23px; }
+    .hero-location { display: none; }
+    .hero-scroll { left: 0; bottom: 22px; font-size: 7px; }
+  }
+</style>
