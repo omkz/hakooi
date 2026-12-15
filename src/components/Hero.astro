@@ -1,18 +1,7 @@
 ---
-import JagadRayaScene from './JagadRayaScene.astro';
 ---
 <section id="top" class="hero-section">
-  <JagadRayaScene />
   <div class="hero-shade" aria-hidden="true"></div>
-  <svg class="hero-figure" viewBox="0 0 220 250" fill="none" aria-hidden="true">
-    <ellipse cx="110" cy="232" rx="76" ry="8" fill="#080706" opacity=".55"/>
-    <circle cx="110" cy="46" r="19" fill="#080706"/>
-    <path d="M89 71c7-9 15-13 21-13s14 4 21 13l13 50-10 37H86l-10-37 13-50Z" fill="#090806"/>
-    <path d="M88 82 58 125l-15 38 14 7 29-38 10-31M132 82l30 43 15 38-14 7-29-38-10-31" fill="#090806"/>
-    <path d="M92 151c-22 18-39 28-44 44-4 14 7 21 22 22l40-5 40 5c15-1 26-8 22-22-5-16-22-26-44-44H92Z" fill="#090806"/>
-    <path d="M84 78c11 8 40 8 52 0" stroke="#b68b5d" stroke-width="2" opacity=".22"/>
-    <path d="M80 108c18 12 42 12 60 0" stroke="#b68b5d" stroke-width="1" opacity=".16"/>
-  </svg>
   <div class="hero-content site-shell">
     <div class="moon-arc" aria-hidden="true">
       <svg viewBox="0 0 360 74" fill="none">
@@ -37,9 +26,8 @@ import JagadRayaScene from './JagadRayaScene.astro';
 </section>
 
 <style>
-  .hero-section { position: relative; display: flex; min-height: min(660px, 82svh); align-items: center; overflow: hidden; isolation: isolate; background: #100e0b; }
+  .hero-section { position: relative; display: flex; min-height: min(660px, 82svh); align-items: center; overflow: hidden; isolation: isolate; background: transparent; }
   .hero-shade { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(12,10,8,.24) 0%, rgba(12,10,8,.08) 35%, rgba(12,10,8,.12) 57%, rgba(12,10,8,.72) 100%), radial-gradient(ellipse at 50% 35%, rgba(14,11,8,.2), transparent 48%); }
-  .hero-figure { position: absolute; z-index: 1; left: 50%; bottom: 15px; width: clamp(112px, 14vw, 180px); height: auto; transform: translateX(-50%); filter: drop-shadow(0 7px 18px rgba(0,0,0,.45)); opacity: .92; }
   .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: 112px; padding-bottom: 105px; text-align: center; }
   .moon-arc { width: min(310px, 58vw); margin-bottom: 8px; opacity: .88; }
   .moon-arc svg { width: 100%; display: block; }
