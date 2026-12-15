@@ -33,10 +33,10 @@ The approved visual reference is the full-page **Hakooi — Beyond the Visible**
 ## Scene architecture
 
 - \`src/components/JagadRayaScene.astro\` owns the homepage's only WebGL renderer. It is fixed behind all homepage sections; do not mount another renderer inside Hero or any section.
-- The scene is a real-time procedural 3D environment: a detailed Joglo-inspired pendopo with carved timber motifs and roof finial, layered Merapi-style mountain terrain, an anatomically clearer cross-legged 3D human silhouette, foreground rocks and ferns, trees, lantern halos, valley fireflies, birds, moon/sun, stars, embers, and animated GLSL mist.
+- The scene is a real-time procedural 3D environment: a detailed Joglo-inspired pendopo with carved timber motifs and roof finial, layered Merapi-style mountain terrain, an original Blender-authored, skinned cross-legged character, foreground rocks and ferns, trees, lantern halos, valley fireflies, birds, moon/sun, stars, embers, and animated GLSL mist.
 - A Catmull-Rom camera path is driven by full-page scroll progress. The atmosphere transitions through dusk, night, ember, and dawn.
 - Ambient animation includes a breathing seated figure, wind moving tree canopies and ferns, frame-rate independent camera damping, lantern flame flicker and glow, drifting fireflies and mist, flying birds, and rising embers.
-- The seated figure is a procedural low-detail 3D silhouette, not a Blender-authored or rigged character. Replace it with a properly licensed GLB only if a higher-fidelity character is approved.
+- The original Hakooi seated character is authored in Blender and exported as `public/models/jagad-raya-figure.glb`; it has a three-joint rig and a `QuietBreathing` animation. `scripts/create_jagad_figure.py` regenerates it. The procedural silhouette remains as a fallback while loading or on model-load failure.
 - Keep section surfaces dark and translucent enough to reveal the shared scene while maintaining text contrast.
 - Cap renderer DPR, pause while the document is hidden, respect \`prefers-reduced-motion\`, and avoid real-time shadows on mobile.
 

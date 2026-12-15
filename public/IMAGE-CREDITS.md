@@ -9,3 +9,8 @@ The homepage uses remotely hosted photographs. Their licenses and source pages a
 - **Armillary sphere with astronomical clock** — photograph by Chris Bainbridge, Wikimedia Commons. [File page](https://commons.wikimedia.org/wiki/File:Armillary_sphere_with_astronomical_clock.jpg). Released into the public domain by the photographer.
 
 The remote image URLs are intentionally kept separate from the site code so they can be replaced with locally hosted, optimized assets later.
+
+
+## Original 3D asset
+
+- **Jagad Raya seated character** — original geometry, rig, animation and Sogan-inspired textile pattern created for Hakooi in Blender. No third-party model or texture is used. Reproducible source: `scripts/create_jagad_figure.py`.
