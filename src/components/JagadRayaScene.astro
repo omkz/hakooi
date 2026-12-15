@@ -353,9 +353,9 @@
         // Fine robe folds catch a little of the lantern rim light.
         figureTube([[-0.24, 1.55, 0.34], [-0.34, 1.16, 0.42], [-0.42, 0.83, 0.56]], 0.018, figureEdge);
         figureTube([[0.24, 1.55, 0.34], [0.34, 1.16, 0.42], [0.42, 0.83, 0.56]], 0.018, figureEdge);
-        const figureRim = new THREE.PointLight(0xb37b4b, 1.6, 7, 2);
-        figureRim.position.set(0, 2.5, -1.1);
-        world.add(figureRim);
+        const figureRim = new THREE.PointLight(0xd49a62, 2.4, 9, 2);
+        figureRim.position.set(0, 2.45, 1.08);
+        figure.add(figureRim);
 
         const lanterns: { light: import('three').PointLight; flame: import('three').Mesh; phase: number }[] = [];
         const makeLantern = (x: number, y: number, z: number) => {
@@ -423,6 +423,7 @@
         world.add(foreground);
         const rockGeometry = new THREE.IcosahedronGeometry(0.72, 1);
         const fernLeafGeometry = new THREE.SphereGeometry(1, 10, 7);
+        const fernClusters: { group: import('three').Group; phase: number }[] = [];
         for (let i = 0; i < 18; i++) {
           const side = i % 2 === 0 ? -1 : 1;
           const row = Math.floor(i / 2);
@@ -442,6 +443,7 @@
           fern.position.set(x, -0.38, z);
           fern.scale.setScalar(scale);
           foreground.add(fern);
+          fernClusters.push({ group: fern, phase });
           for (let i = 0; i < 7; i++) {
             const angle = (i / 7) * Math.PI * 2 + phase;
             const reach = 0.55 + (i % 3) * 0.08;
@@ -635,12 +637,15 @@
         const animate = () => {
           if (!renderer || !visible || disposed) return;
           raf = requestAnimationFrame(animate);
-          const elapsed = clock.getElapsedTime();
+          const delta = Math.min(clock.getDelta(), 0.05);
+          const elapsed = clock.elapsedTime;
           const autoProgress = Math.min(0.055, elapsed / 70 * 0.055);
           const wanted = Math.max(targetProgress, autoProgress);
-          currentProgress += (wanted - currentProgress) * 0.035;
-          pointer.x += (pointer.tx - pointer.x) * 0.025;
-          pointer.y += (pointer.ty - pointer.y) * 0.025;
+          const cameraDamping = 1 - Math.exp(-delta * 2.8);
+          const pointerDamping = 1 - Math.exp(-delta * 4.2);
+          currentProgress += (wanted - currentProgress) * cameraDamping;
+          pointer.x += (pointer.tx - pointer.x) * pointerDamping;
+          pointer.y += (pointer.ty - pointer.y) * pointerDamping;
 
           const cameraPoint = cameraPath.getPointAt(currentProgress);
           const lookPoint = targetPath.getPointAt(currentProgress);
@@ -681,6 +686,10 @@
             canopy.rotation.z = Math.sin(elapsed * 0.52 + phase) * 0.035;
             canopy.rotation.x = Math.sin(elapsed * 0.36 + phase * 1.3) * 0.018;
           });
+          fernClusters.forEach(({ group, phase }) => {
+            group.rotation.z = Math.sin(elapsed * 0.68 + phase) * 0.022;
+            group.rotation.x = Math.cos(elapsed * 0.48 + phase) * 0.014;
+          });
           lanterns.forEach(({ light, flame, phase }) => {
             const flicker = 0.88 + Math.sin(elapsed * 7 + phase) * 0.08 + Math.sin(elapsed * 13 + phase * 2) * 0.04;
             light.intensity = (3.4 + nightAmount * 2.1) * flicker;
@@ -703,8 +712,8 @@
 
           const emberAttribute = emberGeometry.getAttribute('position') as import('three').BufferAttribute;
           for (let i = 0; i < emberAttribute.count; i++) {
-            let x = emberAttribute.getX(i) + Math.sin(elapsed * 0.7 + i) * 0.004;
-            let y = emberAttribute.getY(i) + emberVelocity[i * 2 + 1] * 0.014;
+            let x = emberAttribute.getX(i) + Math.sin(elapsed * 0.7 + i) * delta * 0.22;
+            let y = emberAttribute.getY(i) + emberVelocity[i * 2 + 1] * delta * 0.78;
             if (y > 7.5) {
               y = -0.2;
               x = (Math.random() - 0.5) * 24;
