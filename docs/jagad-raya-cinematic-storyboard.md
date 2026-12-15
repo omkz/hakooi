@@ -14,15 +14,15 @@ A restrained dark-fantasy atmosphere grounded in Yogyakarta and Javanese archite
 |---|---|---|
 | 0–20% | Dusk / establishing | Wide view across layered volcanic ridges. The pendopo is a distant silhouette. |
 | 20–45% | The approach | Camera advances toward the Joglo. Mountain depth and valley mist become clearer. |
-| 45–65% | Night / arrival | Camera reaches the pavilion forecourt. Moonlight and lanterns define the timber structure. |
+| 45–65% | Night / arrival | Camera reaches the pavilion forecourt. Carved timber details, the roof finial, moonlight and lantern halos define the pendopo. |
 | 65–82% | Ember | Warm lantern light and restrained rising embers briefly take over the palette. |
-| 82–100% | Dawn | The atmosphere warms again; the camera settles near the seated figure and pavilion. |
+| 82–100% | Dawn | The atmosphere warms again; the camera settles near the anatomically clearer cross-legged seated figure and pavilion. |
 
 ## Continuous motion
 
-- GLSL mist drifts at multiple depths and speeds.
-- Tree canopies sway subtly; trunks and the pavilion remain stable.
-- Lantern flames flicker and their point lights respond.
+- GLSL mist drifts at multiple depths and speeds; low valley fireflies fade in during night and fade out toward dawn.
+- Tree canopies and foreground ferns sway subtly; trunks and the pavilion remain stable.
+- Lantern flames flicker, point lights respond, and soft sprite halos add a restrained practical glow.
 - Birds cross the distant skyline.
 - A seated 3D silhouette has a restrained breathing motion.
 - A small number of embers rise during the ember phase.
