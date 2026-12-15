@@ -436,7 +436,7 @@
           '  gl_FragColor = vec4(uColor, alpha);',
           '}'
         ].join('\n');
-        const fogLayers: { mesh: import('three').Mesh; uniforms: typeof fogUniformsA }[] = [];
+        const fogLayers: { mesh: import('three').Mesh; uniforms: { uTime: { value: number }; uOpacity: { value: number }; uColor: { value: import('three').Color } } }[] = [];
         const addFogLayer = (z: number, opacity: number, color: number, offset: number) => {
           const uniforms = { uTime: { value: offset }, uOpacity: { value: opacity }, uColor: { value: new THREE.Color(color) } };
           const material = new THREE.ShaderMaterial({ uniforms, vertexShader: fogVertex, fragmentShader: fogFragment, transparent: true, depthWrite: false, side: THREE.DoubleSide });
