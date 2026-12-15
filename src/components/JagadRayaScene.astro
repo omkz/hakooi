@@ -34,13 +34,15 @@
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.18;
+        renderer.shadowMap.enabled = !mobile;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x24150f);
         scene.fog = new THREE.FogExp2(0x24150f, 0.0095);
 
         const camera = new THREE.PerspectiveCamera(mobile ? 48 : 39, host.clientWidth / host.clientHeight, 0.1, 150);
-        const cameraBase = { x: 0, y: mobile ? 8.8 : 8.2, z: mobile ? 34 : 30 };
+        const cameraBase = { x: 0, y: mobile ? 8.8 : 8.2, z: mobile ? 37 : 30 };
         camera.position.set(cameraBase.x, cameraBase.y, cameraBase.z);
         camera.lookAt(0, 4.2, -8);
 
@@ -324,7 +326,23 @@
         scene.add(hemisphere);
         const moonLight = new THREE.DirectionalLight(0x9aa6b5, 1.35);
         moonLight.position.set(-8, 14, -20);
+        moonLight.castShadow = !mobile;
+        moonLight.shadow.mapSize.set(1024, 1024);
+        moonLight.shadow.camera.left = -24;
+        moonLight.shadow.camera.right = 24;
+        moonLight.shadow.camera.top = 22;
+        moonLight.shadow.camera.bottom = -12;
+        moonLight.shadow.camera.far = 90;
+        moonLight.shadow.bias = -0.00012;
         scene.add(moonLight);
+        world.traverse((object) => {
+          const mesh = object as import('three').Mesh;
+          if (mesh.isMesh) {
+            mesh.castShadow = !mobile;
+            mesh.receiveShadow = !mobile;
+          }
+        });
+
         const horizonLight = new THREE.DirectionalLight(0xe59a60, 1.1);
         horizonLight.position.set(8, 4, 8);
         scene.add(horizonLight);
@@ -390,8 +408,6 @@
         const embers = new THREE.Points(emberGeometry, emberMaterial);
         world.add(embers);
 
-        const fogUniformsA = { uTime: { value: 0 }, uOpacity: { value: 0.2 }, uColor: { value: new THREE.Color(0x9b7860) } };
-        const fogUniformsB = { uTime: { value: 2.4 }, uOpacity: { value: 0.13 }, uColor: { value: new THREE.Color(0x7f7d79) } };
         const fogVertex = [
           'varying vec2 vUv;',
           'void main() {',
