@@ -39,6 +39,8 @@
         const night = new THREE.Color(0x0c1219);
         const ember = new THREE.Color(0x28150f);
         const dawn = new THREE.Color(0x3a2c24);
+        const skyColor = new THREE.Color();
+        const fogTint = new THREE.Color(0x6b5a4c);
         scene.background = dusk.clone();
         scene.fog = new THREE.FogExp2(0x241a16, 0.0062);
 
@@ -540,11 +542,11 @@
           const nightAmount = smooth(0.16, 0.43, currentProgress);
           const emberAmount = smooth(0.55, 0.68, currentProgress) * (1 - smooth(0.82, 0.94, currentProgress));
           const dawnAmount = smooth(0.82, 1, currentProgress);
-          const skyColor = dusk.clone().lerp(night, nightAmount);
+          skyColor.copy(dusk).lerp(night, nightAmount);
           skyColor.lerp(ember, emberAmount * 0.68);
           skyColor.lerp(dawn, dawnAmount);
           scene.background = skyColor;
-          (scene.fog as import('three').FogExp2).color.copy(skyColor).lerp(new THREE.Color(0x6b5a4c), 0.12 + dawnAmount * 0.12);
+          (scene.fog as import('three').FogExp2).color.copy(skyColor).lerp(fogTint, 0.12 + dawnAmount * 0.12);
           (scene.fog as import('three').FogExp2).density = 0.0058 + Math.sin(elapsed * 0.09) * 0.00035;
 
           moonLight.intensity = 0.22 + nightAmount * 1.25 + dawnAmount * 0.15;
@@ -562,7 +564,6 @@
           starMaterial.opacity = nightAmount * (1 - dawnAmount) * (0.42 + Math.sin(elapsed * 1.1) * 0.05);
           emberMaterial.opacity = emberAmount * 0.78;
 
-          pavilion.position.y = Math.sin(elapsed * 0.22) * 0.008;
           figure.scale.y = 1 + Math.sin(elapsed * 0.72) * 0.004;
           figure.rotation.y = Math.sin(elapsed * 0.19) * 0.012;
           head.rotation.x = Math.sin(elapsed * 0.34) * 0.012;
