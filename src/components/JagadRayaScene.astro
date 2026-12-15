@@ -524,6 +524,17 @@
           glowContext.fillRect(0, 0, 128, 128);
         }
         const glowTexture = new THREE.CanvasTexture(glowCanvas);
+        const lanternGlows: THREE.Sprite[] = [];
+        [[-4.9, 5.55, 2.8], [4.9, 5.55, 2.8], [-4.9, 5.55, -2.8], [4.9, 5.55, -2.8]].forEach(([x, y, z]) => {
+          const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: glowTexture, color: 0xd18a61, transparent: true, opacity: 0.22,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          }));
+          glow.position.set(x, y, z);
+          glow.scale.set(3.8, 3.8, 1);
+          pavilion.add(glow);
+          lanternGlows.push(glow);
+        });
         const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, color: 0xd18a61, transparent: true, depthWrite: false }));
         sunGlow.position.copy(sun.position);
         sunGlow.scale.set(19, 19, 1);
@@ -555,6 +566,28 @@
         const emberMaterial = new THREE.PointsMaterial({ color: 0xd77b43, size: mobile ? 0.1 : 0.14, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
         const embers = new THREE.Points(emberGeometry, emberMaterial);
         world.add(embers);
+
+        // Fireflies drift low in the valley and fade with the changing light.
+        const fireflyCount = mobile ? 12 : 26;
+        const fireflyPositions: number[] = [];
+        const fireflyBase: number[] = [];
+        const fireflyPhase: number[] = [];
+        for (let i = 0; i < fireflyCount; i++) {
+          const x = (Math.random() - 0.5) * 30;
+          const y = 0.35 + Math.random() * 2.1;
+          const z = -22 + Math.random() * 34;
+          fireflyPositions.push(x, y, z);
+          fireflyBase.push(x, y, z);
+          fireflyPhase.push(Math.random() * Math.PI * 2);
+        }
+        const fireflyGeometry = new THREE.BufferGeometry();
+        fireflyGeometry.setAttribute('position', new THREE.Float32BufferAttribute(fireflyPositions, 3));
+        const fireflyMaterial = new THREE.PointsMaterial({
+          color: 0xe2bd79, size: mobile ? 0.12 : 0.16, transparent: true,
+          opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        const fireflies = new THREE.Points(fireflyGeometry, fireflyMaterial);
+        world.add(fireflies);
 
         const fogVertex = [
           'varying vec2 vUv;',
@@ -678,6 +711,21 @@
           moonGlow.position.copy(moon.position);
           starMaterial.opacity = nightAmount * (1 - dawnAmount) * (0.42 + Math.sin(elapsed * 1.1) * 0.05);
           emberMaterial.opacity = emberAmount * 0.78;
+          lanternGlows.forEach((glow, index) => {
+            glow.material.opacity = (0.16 + nightAmount * 0.28) * (0.94 + Math.sin(elapsed * 1.7 + index) * 0.06);
+          });
+          fireflyMaterial.opacity = nightAmount * (1 - dawnAmount) * (1 - emberAmount * 0.38) * 0.36;
+          const fireflyAttribute = fireflyGeometry.getAttribute('position') as import('three').BufferAttribute;
+          for (let i = 0; i < fireflyAttribute.count; i++) {
+            const phase = fireflyPhase[i];
+            fireflyAttribute.setXYZ(
+              i,
+              fireflyBase[i * 3] + Math.sin(elapsed * 0.32 + phase) * 0.38,
+              fireflyBase[i * 3 + 1] + Math.sin(elapsed * 0.82 + phase) * 0.2,
+              fireflyBase[i * 3 + 2] + Math.cos(elapsed * 0.27 + phase) * 0.32
+            );
+          }
+          fireflyAttribute.needsUpdate = true;
 
           figure.scale.y = 1 + Math.sin(elapsed * 0.72) * 0.004;
           figure.rotation.y = Math.sin(elapsed * 0.19) * 0.012;
