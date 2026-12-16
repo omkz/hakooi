@@ -14,3 +14,5 @@ The remote image URLs are intentionally kept separate from the site code so they
 ## Original 3D asset
 
 - **Jagad Raya seated character** — original geometry, rig, animation and Sogan-inspired textile pattern created for Hakooi in Blender. No third-party model or texture is used. Reproducible source: `scripts/create_jagad_figure.py`.
+
+- **Jagad Raya fallback still** — original static Blender rendering using the Hakooi character and a procedurally authored approximation of the realtime landscape. Source: `scripts/render_jagad_fallback.py`; no third-party imagery.
